@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Management System / 学生管理系统</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tabs.css">
+    <link rel="stylesheet" href="css/edit.css">
+    <!-- LeanCloud SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/leancloud-storage@4.15.0/dist/av-min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Top Nav -->
+        <nav class="dashboard-nav">
+            <div class="nav-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h1>Progress Tracker</h1>
+            </div>
+            <div class="nav-user">
+                <span id="welcome-msg">Welcome / 欢迎</span>
+                <button id="logout-btn" class="logout-btn" title="Logout / 退出"><i class="fa-solid fa-sign-out-alt"></i></button>
+            </div>
+        </nav>
+
+        <main id="dashboard-content" class="dashboard-content">
+            <!-- Stats Row -->
+            <div class="stats-row" id="stats-row">
+                <div class="stat-card hidden">
+                    <div class="stat-icon bg-blue"><i class="fa-solid fa-star"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Score / 总分</h3>
+                        <p id="total-points">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green"><i class="fa-solid fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3>Topics Mastered<br>已掌握主题</h3>
+                        <p id="topics-mastered">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-purple"><i class="fa-solid fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3>Last Activity<br>上次活动</h3>
+                        <p id="last-update">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paper Filter Tabs -->
+            <div class="tabs-container">
+                <button class="tab-btn active" data-paper="all">All Papers / 所有试卷</button>
+                <button class="tab-btn" data-paper="Paper 1">Paper 1 (Pure) / 试卷 1 (纯数)</button>
+                <button class="tab-btn" data-paper="Paper 2">Paper 2 (Pure) / 试卷 2 (纯数)</button>
+                <button class="tab-btn" data-paper="Paper 3">Paper 3 (Mech) / 试卷 3 (力学)</button>
+                <button class="tab-btn" data-paper="Paper 4">Paper 4 (Stats) / 试卷 4 (统计)</button>
+            </div>
+
+            <div class="grid-layout">
+                <!-- Left Column: Chart -->
+                <div class="card chart-card" id="progress-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-chart-line"></i> Learning Progress / 学习进度</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right Column: Topic List -->
+                <div class="card topic-card" id="topic-list-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-list-check"></i> Topic Mastery / 主题掌握情况</h3>
+                    </div>
+                    <div id="topic-list" class="topic-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

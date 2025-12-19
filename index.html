@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System / 学生管理系统</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <!-- LeanCloud SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/leancloud-storage@4.15.0/dist/av-min.js"></script>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <!-- Left Side: Hero/Brand -->
+        <div class="auth-sidebar">
+            <div class="brand-content">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h1>Progress Tracker</h1>
+                </div>
+                <h2>Master Your Math Journey<br>掌握你的数学之旅</h2>
+                <p>Track your progress, visualize your mastery, and achieve your academic goals with our comprehensive student management system.<br>追踪进度，可视化掌握情况，通过我们的综合学生管理系统实现学术目标。</p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Visual Progress Tracking<br>可视化进度追踪</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Detailed Topic Mastery<br>详细的主题掌握情况</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span>Personalized Goals<br>个性化目标</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <p></p>
+            </div>
+        </div>
+
+        <!-- Right Side: Forms -->
+        <div class="auth-main">
+            <div class="auth-container">
+                <header class="mobile-brand">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h1>Progress Tracker</h1>
+                </header>
+
+                <main id="auth-forms">
+                    <!-- Login Form -->
+                    <div class="auth-box fade-in" id="login-box">
+                        <div class="auth-header">
+                            <h2>Welcome Back! / 欢迎回来！</h2>
+                            <p>Please enter your details to sign in.<br>请输入详情以登录。</p>
+                        </div>
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label for="username">Username / 用户名</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-regular fa-user"></i>
+                                    <input type="text" id="username" required placeholder="Enter your username / 输入用户名">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password / 密码</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input type="password" id="password" required placeholder="••••••••">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <div class="remember-me">
+                                    <input type="checkbox" id="remember">
+                                    <label for="remember">Remember me / 记住我</label>
+                                </div>
+                                <a href="#" class="forgot-pass">Forgot password? / 忘记密码？</a>
+                            </div>
+                            <button type="submit" class="btn-primary btn-block">Sign In / 登录</button>
+                            <p class="error-msg" id="login-error"></p>
+                        </form>
+                        <div class="toggle-auth">
+                            <p>Don't have an account? / 没有账号？ <a href="#" id="show-register">Create an account / 创建账号</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div class="auth-box hidden fade-in" id="register-box">
+                        <div class="auth-header">
+                            <h2>Create Account / 创建账号</h2>
+                            <p>Start your learning journey today.<br>今天开始你的学习之旅。</p>
+                        </div>
+                        <form id="register-form">
+                            <div class="form-group">
+                                <label for="reg-username">Username / 用户名</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-regular fa-user"></i>
+                                    <input type="text" id="reg-username" required placeholder="Choose a username / 选择用户名">
+                                </div>
+                            </div>
+                            <!-- Email removed as per request -->
+                            <div class="form-group">
+                                <label for="reg-password">Password / 密码</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input type="password" id="reg-password" required placeholder="Create a password / 创建密码">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary btn-block">Sign Up / 注册</button>
+                            <p class="error-msg" id="reg-error"></p>
+                        </form>
+                        <div class="toggle-auth">
+                            <p>Already have an account? / 已有账号？ <a href="#" id="show-login">Sign in / 登录</a></p>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
